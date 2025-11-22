@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program-Hub - Presentación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        .slide-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 60px;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+        }
+
+        p, li {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .logo {
+            width: 200px;
+            height: 200px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateX(10px);
+        }
+
+        .foda-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .foda-card {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            min-height: 200px;
+        }
+
+        .foda-card h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .foda-card li {
+            color: white;
+            font-size: 1em;
+        }
+
+        .fortalezas { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .debilidades { background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); }
+        .oportunidades { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .amenazas { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #667eea;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 1000;
+        }
+
+        .competitor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .competitor-card {
+            background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .competitor-card:hover {
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .team-member strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .team-member small {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .financial-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .financial-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .financial-table td {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 12px;
+            border-left: 3px solid #667eea;
+        }
+
+        .financial-table tr:hover td {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .highlight-box h3 {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .social-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .qr-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .qr-code {
+            width: 300px;
+            height: 300px;
+            border: 5px solid #667eea;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .flowchart {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-item {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style-position: inside;
+            padding-left: 20px;
+        }
+
+        .intro-subtitle {
+            text-align: center;
+            font-size: 1.4em;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
+        </div>
+
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <div class="slide-content">
+                <h1>PROGRAM-HUB</h1>
+                <p class="intro-subtitle">Transformando negocios a través del desarrollo web</p>
+                <div class="logo-container">
+    <div style="width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: float 3s ease-in-out infinite; overflow: hidden;">
+        <img src="imagen_circular_recortada.png" 
+             alt="PROGRAM-HUB Logo" 
+             style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+</div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <p><strong>Pachuca de Soto, Hidalgo</strong></p>
+                    <p style="margin-top: 15px; font-style: italic; color: #667eea;">Proyecto Final - Taller de Administración</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Idea del Negocio -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>💡 Nuestra Idea de Negocio</h2>
+                <div class="highlight-box">
+                    <h3>Desarrollo y diseño de páginas web profesionales</h3>
+                    <p>Enfocados en PyMEs que necesitan presencia digital</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🎯 Misión</h3>
+                        <p>Brindar soluciones digitales prácticas y efectivas para mejorar la presencia en línea de negocios</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🚀 Visión</h3>
+                        <p>Consolidarse como líder en desarrollo web mediante innovación y compromiso con la calidad</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🌟 Aportación a PyMEs</h3>
+                        <p>Modernización digital accesible y profesional para pequeños y medianos negocios</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💼 Impacto Social</h3>
+                        <p>Democratizar el acceso a servicios web de calidad en la región</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Por qué es una buena idea -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>✨ ¿Por qué es una Gran Idea?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📈 Demanda Creciente</h3>
+                        <p>85% de PyMEs mexicanas necesitan presencia digital pero no tienen sitio web profesional</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💰 Mercado Accesible</h3>
+                        <p>Precios competitivos desde $1,500 MXN vs competencia de $3,500+</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🎨 Personalización</h3>
+                        <p>Servicios adaptados a las necesidades específicas de cada cliente</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🌐 Trabajo Remoto</h3>
+                        <p>Capacidad de atender clientes en todo México sin limitaciones geográficas</p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>🎯 Valores Fundamentales</h3>
+                    <p>Innovación • Compromiso • Calidad • Trabajo en Equipo • Orientación al Cliente</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Herramientas y Recursos -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🛠️ Herramientas del Proyecto</h2>
+                <h3>Hardware & Equipamiento</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <strong>💻 Equipo de Cómputo</strong>
+                        <p>Laptops y PCs de alto rendimiento para desarrollo y diseño</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>🪑 Mobiliario</strong>
+                        <p>Escritorios ergonómicos y sillas para el equipo</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>🌐 Internet</strong>
+                        <p>Conexión de alta velocidad para trabajo remoto eficiente</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>🏢 Instalaciones</strong>
+                        <p>Oficina base en Pachuca para operaciones</p>
+                    </div>
+                </div>
+                <h3 style="margin-top: 30px;">Software & Servicios</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <strong>📜 Licencias</strong>
+                        <p>Adobe Creative Suite, IDEs profesionales</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>🎓 Certificaciones</strong>
+                        <p>Capacitación continua del equipo</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>🌍 Dominios & Hosting</strong>
+                        <p>Infraestructura web para proyectos</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>⚖️ Patentes</strong>
+                        <p>Protección legal de marca y servicios</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Benchmarking -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🎯 Benchmarking - Competencia</h2>
+                <div class="competitor-grid">
+                    <div class="competitor-card">
+                        <strong>SoftwareParaTuNegocio</strong>
+                        <div class="price">$4,000</div>
+                        <p style="font-size: 0.9em;">2 secciones, dominio 1 año</p>
+                    </div>
+                    <div class="competitor-card">
+                        <strong>HPSR</strong>
+                        <div class="price">$3,500</div>
+                        <p style="font-size: 0.9em;">Landing page, 5 secciones</p>
+                    </div>
+                    <div class="competitor-card">
+                        <strong>DesarrolloDePaginas</strong>
+                        <div class="price">$4,800</div>
+                        <p style="font-size: 0.9em;">2 secciones, SSL incluido</p>
+                    </div>
+                    <div class="competitor-card">
+                        <strong>PaginasWebEconomicas</strong>
+                        <div class="price">$1,300</div>
+                        <p style="font-size: 0.9em;">1 sección básica</p>
+                    </div>
+                    <div class="competitor-card">
+                        <strong>Cocktail Marketing</strong>
+                        <div class="price">$1,499</div>
+                        <p style="font-size: 0.9em;">One-page, 4 bloques</p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>⭐ Por qué elegirnos</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; text-align: left;">
+                        <div>✅ Mejor relación calidad-precio</div>
+                        <div>✅ Atención personalizada</div>
+                        <div>✅ Equipo local confiable</div>
+                        <div>✅ Soporte continuo</div>
+                        <div>✅ Entrega puntual</div>
+                        <div>✅ Diseños modernos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Estrategia SEM y SEO -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📊 Estrategia SEM y SEO</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🔍 SEO</h3>
+                        <ul>
+                            <li>Motor de búsqueda optimizado</li>
+                            <li>Top 5 en palabras clave locales</li>
+                            <li>Contenido de valor</li>
+                            <li>Velocidad de carga < 3s</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💰 SEM</h3>
+                        <ul>
+                            <li>Google Ads (70%)</li>
+                            <li>Meta Ads (30%)</li>
+                            <li>Presupuesto: $6,000 MXN/mes</li>
+                            <li>ROI optimizado</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="kpi-grid" style="margin-top: 30px;">
+                    <div class="kpi-card">
+                        <div>Tráfico Web</div>
+                        <div class="kpi-value">+30%</div>
+                        <div>en 6 meses</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div>Conversión</div>
+                        <div class="kpi-value">10%</div>
+                        <div>de visitantes</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div>Leads</div>
+                        <div class="kpi-value">15+</div>
+                        <div>mensuales</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div>Satisfacción</div>
+                        <div class="kpi-value">4.5★</div>
+                        <div>calificación</div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/program_hub_/" target="_blank" class="social-btn">📱 Instagram</a>
+                    <a href="https://www.tiktok.com/@program_hub_?is_from_webapp=1&sender_device=pc" target="_blank" class="social-btn">🎵 TikTok</a>
+                    <a href="https://programhub.squarespace.com/" class="social-btn"> Nuestra Página</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: FODA -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📊 Análisis FODA</h2>
+                <div class="foda-grid">
+                    <div class="foda-card fortalezas">
+                        <h3>💪 Fortalezas</h3>
+                        <ul>
+                            <li>Servicios personalizados</li>
+                            <li>Trabajo remoto efectivo</li>
+                            <li>Buena reputación</li>
+                            <li>Entrega puntual</li>
+                        </ul>
+                    </div>
+                    <div class="foda-card debilidades">
+                        <h3>⚠️ Debilidades</h3>
+                        <ul>
+                            <li>Dependencia de pocos clientes grandes</li>
+                            <li>Estrategias de marketing en desarrollo</li>
+                            <li>Costos iniciales elevados</li>
+                        </ul>
+                    </div>
+                    <div class="foda-card oportunidades">
+                        <h3>🚀 Oportunidades</h3>
+                        <ul>
+                            <li>Demanda creciente de presencia digital</li>
+                            <li>Expansión a nuevos servicios</li>
+                            <li>Aprovechamiento de IA</li>
+                            <li>Mercado de apps móviles</li>
+                        </ul>
+                    </div>
+                    <div class="foda-card amenazas">
+                        <h3>⚡ Amenazas</h3>
+                        <ul>
+                            <li>Evolución tecnológica rápida</li>
+                            <li>Competencia de precios bajos</li>
+                            <li>Ciberataques potenciales</li>
+                            <li>Saturación del mercado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Interrelación del Equipo -->
+        <div class="slide">
+            <div class="slide-content">
+                <a style="text-decoration: none;" href="https://lucid.app/lucidchart/379939df-85a7-4dcd-8eab-dd883d3a1519/edit?viewport_loc=56%2C40%2C1946%2C1701%2C0_0&invitationId=inv_f61380be-44dc-4a8f-b300-96e824287113"><h2>🔄 Interrelación del Equipo</h2></a>
+                
+                <div class="flowchart">
+                    <div class="flow-item" style=" text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <strong>👨‍💼 CEO - Rodrigo Del Villar</strong>
+                        <p>Visión estratégica • Supervisión global • Decisiones clave</p>
+                    </div>
+                    <div class="arrow">↓ ↓</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="flow-item" style="text-align: center;">
+                            <strong>📊 Gerente Comercial - Daniel Hernández</strong>
+                            <p>Estrategias de ventas • Coordinación comercial</p>
+                            <div class="arrow">↓</div>
+                            <div style="margin-top: 10px; padding: 10px; text-align: center; background: rgba(102, 126, 234, 0.1); border-radius: 8px;">
+                                <strong>💼 Ejecutivo - Franco Sosa</strong>
+                                <p style="font-size: 0.9em;">Captación y cierre</p>
+                            </div>
+                            <div style="text-align: center; margin-top: 10px; padding: 10px; background: rgba(102, 126, 234, 0.1); border-radius: 8px;">
+                                <strong>🎧 Asesor - Diego Lugo</strong>
+                                <p style="font-size: 0.9em;">Atención y seguimiento</p>
+                            </div>
+                        </div>
+                        <div class="flow-item" style="text-align: center;">
+                            <strong>⚙️ Supervisor - Héctor Bonilla</strong>
+                            <p>Planificación • Control de calidad</p>
+                            <div class="arrow">↓</div>
+                            <div style="text-align: center; margin-top: 10px; padding: 10px; background: rgba(102, 126, 234, 0.1); border-radius: 8px;">
+                                <strong>🎨 Diseñador - Omar Aguilar</strong>
+                                <p style="font-size: 0.9em;">Interfaces y UX/UI</p>
+                            </div>
+                            <div style="text-align: center; margin-top: 10px; padding: 10px; background: rgba(102, 126, 234, 0.1); border-radius: 8px;">
+                                <strong>💻 Programador - Óscar Castillos</strong>
+                                <p style="font-size: 0.9em;">Desarrollo y código</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Constitución Legal -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>⚖️ Constitución Legal</h2>
+                <div class="highlight-box">
+                    <h3>Persona Física Bajo el Régimen Simplificado de Confianza (RESICO)</h3>
+                    <p>Ubicación: Pachuca de Soto, Hidalgo</p>
+                </div>
+                <div class="feature-grid" style="margin-top: 30px;">
+                    <div class="feature-card">
+                        <h3>📋 Régimen Fiscal</h3>
+                        <p><strong>RESICO</strong> (Régimen Simplificado de Confianza)</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Ideal para startups con ingresos menores a $3.5M anuales</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🏢 Actividad SAT</h3>
+                        <p><strong>Código 541810</strong></p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Diseño de sistemas de cómputo y servicios relacionados</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📜 Documentos</h3>
+                        <ul style="font-size: 0.9em; text-align: left;">
+                            <li>Acta constitutiva</li>
+                            <li>RFC empresarial</li>
+                            <li>Registro de marca</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💼 Ventajas RESICO</h3>
+                        <ul style="font-size: 0.9em; text-align: left;">
+                            <li>Tasas reducidas (1-2.5%)</li>
+                            <li>Facturación simplificada</li>
+                            <li>Menos obligaciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Análisis Financiero -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>💰 Análisis Financiero</h2>
+                <div class="highlight-box">
+                    <h3>Inversión Total Requerida</h3>
+                    <div class="kpi-value">$422,000 MXN</div>
+                </div>
+                <table class="financial-table">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Capital Propio</th>
+                            <th>Capital Adicional</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Equipo de Cómputo (4-5 equipos de alto rendimiento)</strong></td>
+                            <td>$140,000</td>
+                            <td>$60,000</td>
+                            <td><strong>$200,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mobiliario (Escritorios, sillas ergonómicas, mesas de reunión)</strong></td>
+                            <td>$35,000</td>
+                            <td>$15,000</td>
+                            <td><strong>$50,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Instalaciones (Renta y acondicionamiento de oficinas)</strong></td>
+                            <td>$40,000</td>
+                            <td>$20,000</td>
+                            <td><strong>$60,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Licencias (Adobe, herramientas de desarrollo)</strong></td>
+                            <td>$25,000</td>
+                            <td>$10,000</td>
+                            <td><strong>$35,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Certificaciones (capacitación del equipo,Cambridge,Cisco)</strong></td>
+                            <td>$20,000</td>
+                            <td>$10,000</td>
+                            <td><strong>$30,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Otros (Internet, Hosting, etc.)</strong></td>
+                            <td>$34,000</td>
+                            <td>$13,000</td>
+                            <td><strong>$47,000</strong></td>
+                        </tr>
+                        <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <td><strong>TOTAL</strong></td>
+                            <td><strong>$294,000</strong></td>
+                            <td><strong>$128,000</strong></td>
+                            <td><strong>$422,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 11: Limitaciones -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>⚠️ Limitaciones del Proyecto</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📚 Conocimientos</h3>
+                        <p>Áreas especializadas requieren capacitación continua (IA, blockchain, apps nativas)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⏰ Tiempo</h3>
+                        <p>Equipo compuesto por estudiantes con disponibilidad limitada por horarios académicos</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💵 Capital</h3>
+                        <p>Recursos financieros limitados para marketing agresivo y expansión rápida</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🏆 Competencia</h3>
+                        <p>Empresas establecidas con mayor presencia y reconocimiento de marca</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🎓 Capacitación</h3>
+                        <p>Necesidad de actualización constante en tecnologías emergentes</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📱 Alcance</h3>
+                        <p>Recursos limitados para campañas publicitarias de gran escala</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🛠️ Infraestructura</h3>
+                        <p>Equipamiento básico que puede limitar proyectos complejos</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🤝 Red de Contactos</h3>
+                        <p>Red empresarial en desarrollo, necesidad de networking activo</p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>💡 Estrategias de Mitigación</h3>
+                    <p>Capacitación continua • Alianzas estratégicas • Enfoque en nichos específicos • Crecimiento orgánico sostenible</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Sitio Web y Contacto -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🌐 Visita Nuestro Sitio Web</h2>
+                <div class="qr-container">
+                    <div style="width: 300px; height: 300px; margin: 0 auto; border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); overflow: hidden;">
+                        <img src="qr.png" 
+                            alt="QR Code PROGRAM-HUB" 
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p><strong>Escanea el QR</strong></p>
+                        <p style="margin-top: 10px; font-size: 0.9em; color: #667eea;">programhub.squarespace.com</p>
+                    </div>
+                </div>
+                <div class="social-links" style="margin-top: 40px;">
+                    <a href="https://www.instagram.com/program_hub_/" target="_blank" class="social-btn">📱 @program_hub_</a>
+                    <a href="https://www.tiktok.com/@program_hub_?is_from_webapp=1&sender_device=pc" target="_blank" class="social-btn">🎵 @program_hub_</a>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h2 style="color: white !important;  margin-bottom: 10px;">¡Gracias por su atención!</h2>
+                    <p style="font-size: 1.3em;">Transformemos juntos tu negocio al mundo digital</p>
+                    <p style="margin-top: 20px; font-size: 1.1em;">📍 Pachuca de Soto, Hidalgo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">← Anterior</button>
+            <button class="nav-btn" id="nextBtn">Siguiente →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentSlideSpan = document.getElementById('currentSlide');
+        const totalSlidesSpan = document.getElementById('totalSlides');
+
+        totalSlidesSpan.textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === n) {
+                    slide.classList.add('active');
+                } else if (index < n) {
+                    slide.classList.add('prev');
+                }
+            });
+            
+            currentSlideSpan.textContent = n + 1;
+            
+            // Update button states
+            prevBtn.disabled = n === 0;
+            nextBtn.disabled = n === totalSlides - 1;
+            
+            if (n === 0) {
+                prevBtn.style.opacity = '0.5';
+                prevBtn.style.cursor = 'not-allowed';
+            } else {
+                prevBtn.style.opacity = '1';
+                prevBtn.style.cursor = 'pointer';
+            }
+            
+            if (n === totalSlides - 1) {
+                nextBtn.style.opacity = '0.5';
+                nextBtn.style.cursor = 'not-allowed';
+            } else {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.cursor = 'pointer';
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // // Keyboard navigation
+        // document.addEventListener('keydown', (e) => {
+        //     if (e.key === 'ArrowRight' || e.key === ' ') {
+        //         e.preventDefault();
+        //         nextSlide();
+        //     } else if (e.key === 'ArrowLeft') {
+        //         e.preventDefault();
+        //         prevSlide();
+        //     }
+        // });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
